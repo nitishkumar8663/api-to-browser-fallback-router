@@ -1,0 +1,196 @@
+{
+  "/ok": {
+    "url": "http://127.0.0.1:45345/ok",
+    "ok": true,
+    "leg": "fetch",
+    "status": 200,
+    "title": "Test Shop - Widget",
+    "marker_found": true,
+    "fallback_reason": null,
+    "attempts": [
+      {
+        "leg": "fetch",
+        "kind": "ok",
+        "status": 200,
+        "elapsed_ms": 13.5,
+        "detail": "served by fetch"
+      }
+    ],
+    "fetch_ms": 13.5,
+    "browser_ms": 0.0,
+    "total_ms": 16.4,
+    "content_excerpt": "<!doctype html><html><head><title>Test Shop - Widget</title></head>\n<body><h1>Widget</h1><p>PRICE: \u00a342.00 - in stock. Free delivery.</p></body></html>",
+    "content_chars": 150
+  },
+  "/challenge": {
+    "url": "http://127.0.0.1:45345/challenge",
+    "ok": true,
+    "leg": "browser",
+    "status": 200,
+    "title": "Checking your browser",
+    "marker_found": true,
+    "fallback_reason": "blocked",
+    "attempts": [
+      {
+        "leg": "fetch",
+        "kind": "blocked",
+        "status": 200,
+        "elapsed_ms": 0.9,
+        "detail": "bot-check marker in body: 'verify you are human'"
+      },
+      {
+        "leg": "browser",
+        "kind": "ok",
+        "status": 200,
+        "elapsed_ms": 521.7,
+        "detail": "browser attempt 1/2: content read OK"
+      }
+    ],
+    "fetch_ms": 0.9,
+    "browser_ms": 521.7,
+    "total_ms": 985.1,
+    "content_excerpt": "Widget\n\nPRICE: \u00a342.00 - in stock. Free delivery.",
+    "content_chars": 48
+  },
+  "/slow": {
+    "url": "http://127.0.0.1:45345/slow",
+    "ok": true,
+    "leg": "browser",
+    "status": 200,
+    "title": "Slow Shop - Widget",
+    "marker_found": true,
+    "fallback_reason": "timeout",
+    "attempts": [
+      {
+        "leg": "fetch",
+        "kind": "timeout",
+        "status": null,
+        "elapsed_ms": 1001.4,
+        "detail": "fetch timed out after 1.0s: timed out"
+      },
+      {
+        "leg": "browser",
+        "kind": "ok",
+        "status": 200,
+        "elapsed_ms": 3524.0,
+        "detail": "browser attempt 1/2: content read OK"
+      }
+    ],
+    "fetch_ms": 1001.4,
+    "browser_ms": 3524.0,
+    "total_ms": 5035.1,
+    "content_excerpt": "Widget\n\nPRICE: \u00a342.00 - in stock. Free delivery.",
+    "content_chars": 48
+  },
+  "/gone": {
+    "url": "http://127.0.0.1:45345/gone",
+    "ok": false,
+    "leg": "browser",
+    "status": null,
+    "title": null,
+    "marker_found": null,
+    "fallback_reason": "not_found",
+    "attempts": [
+      {
+        "leg": "fetch",
+        "kind": "not_found",
+        "status": 404,
+        "elapsed_ms": 0.8,
+        "detail": "HTTP 404"
+      },
+      {
+        "leg": "browser",
+        "kind": "not_found",
+        "status": 404,
+        "elapsed_ms": 522.0,
+        "detail": "browser attempt 1/2: HTTP 404"
+      },
+      {
+        "leg": "browser",
+        "kind": "not_found",
+        "status": 404,
+        "elapsed_ms": 519.6,
+        "detail": "browser attempt 2/2: HTTP 404"
+      }
+    ],
+    "fetch_ms": 0.8,
+    "browser_ms": 1041.6,
+    "total_ms": 1526.2,
+    "content_excerpt": "",
+    "content_chars": 0
+  },
+  "/blocked": {
+    "url": "http://127.0.0.1:45345/blocked",
+    "ok": false,
+    "leg": "browser",
+    "status": null,
+    "title": null,
+    "marker_found": null,
+    "fallback_reason": "blocked",
+    "attempts": [
+      {
+        "leg": "fetch",
+        "kind": "blocked",
+        "status": 403,
+        "elapsed_ms": 0.8,
+        "detail": "HTTP 403 (access wall)"
+      },
+      {
+        "leg": "browser",
+        "kind": "blocked",
+        "status": 403,
+        "elapsed_ms": 522.5,
+        "detail": "browser attempt 1/2: HTTP 403 (access wall)"
+      },
+      {
+        "leg": "browser",
+        "kind": "blocked",
+        "status": 403,
+        "elapsed_ms": 519.9,
+        "detail": "browser attempt 2/2: HTTP 403 (access wall)"
+      }
+    ],
+    "fetch_ms": 0.8,
+    "browser_ms": 1042.4,
+    "total_ms": 1579.2,
+    "content_excerpt": "",
+    "content_chars": 0
+  },
+  "/empty": {
+    "url": "http://127.0.0.1:45345/empty",
+    "ok": false,
+    "leg": "browser",
+    "status": null,
+    "title": null,
+    "marker_found": null,
+    "fallback_reason": "empty_body",
+    "attempts": [
+      {
+        "leg": "fetch",
+        "kind": "empty_body",
+        "status": 200,
+        "elapsed_ms": 1.0,
+        "detail": "HTTP 200 with an empty body"
+      },
+      {
+        "leg": "browser",
+        "kind": "empty_body",
+        "status": 200,
+        "elapsed_ms": 521.8,
+        "detail": "browser attempt 1/2: HTTP 200 with an empty body"
+      },
+      {
+        "leg": "browser",
+        "kind": "empty_body",
+        "status": 200,
+        "elapsed_ms": 524.7,
+        "detail": "browser attempt 2/2: HTTP 200 with an empty body"
+      }
+    ],
+    "fetch_ms": 1.0,
+    "browser_ms": 1046.5,
+    "total_ms": 1573.4,
+    "content_excerpt": "",
+    "content_chars": 0
+  }
+}

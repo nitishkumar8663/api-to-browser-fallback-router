@@ -1,0 +1,50 @@
+API-to-Browser Fallback Router: demo evidence
+Local test server only; no external site touched.
+Policy: fetch_timeout=1.0s, browser_timeout=30s, max_browser_attempts=2, marker='PRICE: £42.00'
+
+Test server: http://127.0.0.1:45345
+
+== /ok - normal page - fetch leg should serve it
+   OK  http://127.0.0.1:45345/ok [leg=fetch status=200 attempts=1 16ms]
+   attempt: leg=fetch kind=ok status=200 14ms  -  served by fetch
+   content: 150 chars, marker_found=True, title='Test Shop - Widget'
+
+== /challenge - JS bot-check page - fetch sees the wall, browser renders it
+   OK  http://127.0.0.1:45345/challenge [leg=browser status=200 fallback=blocked attempts=2 985ms]
+   attempt: leg=fetch kind=blocked status=200 1ms  -  bot-check marker in body: 'verify you are human'
+   attempt: leg=browser kind=ok status=200 522ms  -  browser attempt 1/2: content read OK
+   content: 48 chars, marker_found=True, title='Checking your browser'
+
+== /slow - 3s-delay page - fetch times out at 1s, browser waits
+   OK  http://127.0.0.1:45345/slow [leg=browser status=200 fallback=timeout attempts=2 5035ms]
+   attempt: leg=fetch kind=timeout status=None 1001ms  -  fetch timed out after 1.0s: timed out
+   attempt: leg=browser kind=ok status=200 3524ms  -  browser attempt 1/2: content read OK
+   content: 48 chars, marker_found=True, title='Slow Shop - Widget'
+
+== /gone - 404 - fallback engages, browser cannot conjure the page
+   FAIL http://127.0.0.1:45345/gone [leg=browser status=? fallback=not_found attempts=3 1526ms]
+   attempt: leg=fetch kind=not_found status=404 1ms  -  HTTP 404
+   attempt: leg=browser kind=not_found status=404 522ms  -  browser attempt 1/2: HTTP 404
+   attempt: leg=browser kind=not_found status=404 520ms  -  browser attempt 2/2: HTTP 404
+   content: 0 chars, marker_found=None, title=None
+
+== /blocked - static bot-check - browser hits the same wall
+   FAIL http://127.0.0.1:45345/blocked [leg=browser status=? fallback=blocked attempts=3 1579ms]
+   attempt: leg=fetch kind=blocked status=403 1ms  -  HTTP 403 (access wall)
+   attempt: leg=browser kind=blocked status=403 522ms  -  browser attempt 1/2: HTTP 403 (access wall)
+   attempt: leg=browser kind=blocked status=403 520ms  -  browser attempt 2/2: HTTP 403 (access wall)
+   content: 0 chars, marker_found=None, title=None
+
+== /empty - empty body - fallback engages, browser gets nothing
+   FAIL http://127.0.0.1:45345/empty [leg=browser status=? fallback=empty_body attempts=3 1573ms]
+   attempt: leg=fetch kind=empty_body status=200 1ms  -  HTTP 200 with an empty body
+   attempt: leg=browser kind=empty_body status=200 522ms  -  browser attempt 1/2: HTTP 200 with an empty body
+   attempt: leg=browser kind=empty_body status=200 525ms  -  browser attempt 2/2: HTTP 200 with an empty body
+   content: 0 chars, marker_found=None, title=None
+
+Summary
+  served by fetch leg:   ['/ok']
+  rescued by browser leg: ['/challenge', '/slow']
+  honest failures (cap reached, reason recorded): ['/gone', '/blocked', '/empty']
+
+Result shape is identical across legs: url, ok, leg, status, title, content, marker_found, fallback_reason, attempts, fetch_ms, browser_ms, total_ms.

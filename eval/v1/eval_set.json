@@ -1,0 +1,2441 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "dev-class-01",
+      "split": "dev",
+      "kind": "classify",
+      "input": {
+        "status": 200,
+        "body": "<!doctype html><html><head><title>Test Shop \u2014 Widget</title></head><body><h1>Widget</h1><p>PRICE: \u00a342.00 \u2014 in stock.</p></body></html>",
+        "expected_marker": "PRICE: \u00a342.00"
+      },
+      "expected": {
+        "kind": "ok",
+        "status": 200,
+        "title": "Test Shop \u2014 Widget",
+        "marker_found": true,
+        "note": "served by fetch"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-class-02",
+      "split": "dev",
+      "kind": "classify",
+      "input": {
+        "status": 200,
+        "body": "<html><head><title>Plain</title></head><body>hello</body></html>"
+      },
+      "expected": {
+        "kind": "ok",
+        "status": 200,
+        "title": "Plain",
+        "marker_found": null,
+        "note": "served by fetch"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-class-03",
+      "split": "dev",
+      "kind": "classify",
+      "input": {
+        "status": 404,
+        "body": "<html><body><h1>Not Found</h1></body></html>"
+      },
+      "expected": {
+        "kind": "not_found",
+        "status": 404,
+        "title": null,
+        "marker_found": null,
+        "note": "HTTP 404"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-class-04",
+      "split": "dev",
+      "kind": "classify",
+      "input": {
+        "status": 404,
+        "body": "Please verify you are human. Complete the captcha below."
+      },
+      "expected": {
+        "kind": "not_found",
+        "status": 404,
+        "title": null,
+        "marker_found": null,
+        "note": "HTTP 404"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-class-05",
+      "split": "dev",
+      "kind": "classify",
+      "input": {
+        "status": 403,
+        "body": "<html><body>denied</body></html>"
+      },
+      "expected": {
+        "kind": "blocked",
+        "status": 403,
+        "title": null,
+        "marker_found": null,
+        "note": "HTTP 403 (access wall)"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-class-06",
+      "split": "dev",
+      "kind": "classify",
+      "input": {
+        "status": 429,
+        "body": "<html><body>slow down</body></html>"
+      },
+      "expected": {
+        "kind": "blocked",
+        "status": 429,
+        "title": null,
+        "marker_found": null,
+        "note": "HTTP 429 (access wall)"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-class-07",
+      "split": "dev",
+      "kind": "classify",
+      "input": {
+        "status": null,
+        "body": "hello",
+        "expected_marker": "\u00a3"
+      },
+      "expected": {
+        "kind": "marker_missing",
+        "status": null,
+        "title": null,
+        "marker_found": false,
+        "note": "expected marker '\u00a3' absent"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-class-08",
+      "split": "dev",
+      "kind": "classify",
+      "input": {
+        "status": 200,
+        "body": "Please verify you are human. Complete the captcha below."
+      },
+      "expected": {
+        "kind": "blocked",
+        "status": 200,
+        "title": null,
+        "marker_found": null,
+        "note": "bot-check marker in body: 'verify you are human'"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-class-09",
+      "split": "dev",
+      "kind": "classify",
+      "input": {
+        "status": 200,
+        "body": "<html><body>Complete the captcha below.</body></html>"
+      },
+      "expected": {
+        "kind": "blocked",
+        "status": 200,
+        "title": null,
+        "marker_found": null,
+        "note": "bot-check marker in body: 'captcha'"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-class-10",
+      "split": "dev",
+      "kind": "classify",
+      "input": {
+        "status": 200,
+        "body": "<html><body>Please VERIFY your identity.</body></html>"
+      },
+      "expected": {
+        "kind": "blocked",
+        "status": 200,
+        "title": null,
+        "marker_found": null,
+        "note": "bot-check marker in body: 'please verify'"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-class-11",
+      "split": "dev",
+      "kind": "classify",
+      "input": {
+        "status": 200,
+        "body": "<html><body>ad-blocked content here</body></html>"
+      },
+      "expected": {
+        "kind": "ok",
+        "status": 200,
+        "title": null,
+        "marker_found": null,
+        "note": "served by fetch"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-class-12",
+      "split": "dev",
+      "kind": "classify",
+      "input": {
+        "status": 200,
+        "body": ""
+      },
+      "expected": {
+        "kind": "empty_body",
+        "status": 200,
+        "title": null,
+        "marker_found": null,
+        "note": "HTTP 200 with an empty body"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-class-13",
+      "split": "dev",
+      "kind": "classify",
+      "input": {
+        "status": 200,
+        "body": "   \n\t  "
+      },
+      "expected": {
+        "kind": "empty_body",
+        "status": 200,
+        "title": null,
+        "marker_found": null,
+        "note": "HTTP 200 with an empty body"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-class-14",
+      "split": "dev",
+      "kind": "classify",
+      "input": {
+        "status": 200,
+        "body": "",
+        "expected_marker": "\u00a3"
+      },
+      "expected": {
+        "kind": "empty_body",
+        "status": 200,
+        "title": null,
+        "marker_found": false,
+        "note": "HTTP 200 with an empty body"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-class-15",
+      "split": "dev",
+      "kind": "classify",
+      "input": {
+        "status": 200,
+        "body": "<html><head><title>Plain</title></head><body>hello</body></html>",
+        "expected_marker": "\u00a3"
+      },
+      "expected": {
+        "kind": "marker_missing",
+        "status": 200,
+        "title": "Plain",
+        "marker_found": false,
+        "note": "expected marker '\u00a3' absent"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-class-16",
+      "split": "dev",
+      "kind": "classify",
+      "input": {
+        "status": 200,
+        "body": "<html><head><title>Other</title></head><body>Price is PRICE: \u00a342.00 today</body></html>",
+        "expected_marker": "PRICE: \u00a342.00"
+      },
+      "expected": {
+        "kind": "ok",
+        "status": 200,
+        "title": "Other",
+        "marker_found": true,
+        "note": "served by fetch"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-class-17",
+      "split": "dev",
+      "kind": "classify",
+      "input": {
+        "status": 200,
+        "body": "Please verify you are human. Complete the captcha below.",
+        "expected_marker": "PRICE: \u00a342.00"
+      },
+      "expected": {
+        "kind": "blocked",
+        "status": 200,
+        "title": null,
+        "marker_found": false,
+        "note": "bot-check marker in body: 'verify you are human'"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-class-18",
+      "split": "dev",
+      "kind": "classify",
+      "input": {
+        "status": 500,
+        "body": "<html><body>error</body></html>"
+      },
+      "expected": {
+        "kind": "http_error",
+        "status": 500,
+        "title": null,
+        "marker_found": null,
+        "note": "HTTP 500"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-class-19",
+      "split": "dev",
+      "kind": "classify",
+      "input": {
+        "status": 418,
+        "body": "I'm a teapot"
+      },
+      "expected": {
+        "kind": "http_error",
+        "status": 418,
+        "title": null,
+        "marker_found": null,
+        "note": "HTTP 418"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-class-20",
+      "split": "dev",
+      "kind": "classify",
+      "input": {
+        "status": 301,
+        "body": "<html><body>moved</body></html>"
+      },
+      "expected": {
+        "kind": "http_error",
+        "status": 301,
+        "title": null,
+        "marker_found": null,
+        "note": "HTTP 301"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-class-21",
+      "split": "dev",
+      "kind": "classify",
+      "input": {
+        "status": null,
+        "body": "hello"
+      },
+      "expected": {
+        "kind": "ok",
+        "status": null,
+        "title": null,
+        "marker_found": null,
+        "note": "served by fetch"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-class-22",
+      "split": "dev",
+      "kind": "classify",
+      "input": {
+        "status": null,
+        "body": ""
+      },
+      "expected": {
+        "kind": "empty_body",
+        "status": null,
+        "title": null,
+        "marker_found": null,
+        "note": "HTTP 200 with an empty body"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-class-23",
+      "split": "dev",
+      "kind": "classify",
+      "input": {
+        "status": 200,
+        "body": "<title>Test <b>Shop</b></title><body>x</body>"
+      },
+      "expected": {
+        "kind": "ok",
+        "status": 200,
+        "title": "Test Shop",
+        "marker_found": null,
+        "note": "served by fetch"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-class-24",
+      "split": "dev",
+      "kind": "classify",
+      "input": {
+        "status": 200,
+        "body": "<title></title><body>x</body>"
+      },
+      "expected": {
+        "kind": "ok",
+        "status": 200,
+        "title": null,
+        "marker_found": null,
+        "note": "served by fetch"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-class-25",
+      "split": "dev",
+      "kind": "classify",
+      "input": {
+        "status": 200,
+        "body": "<html><body>no title</body></html>"
+      },
+      "expected": {
+        "kind": "ok",
+        "status": 200,
+        "title": null,
+        "marker_found": null,
+        "note": "served by fetch"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-class-26",
+      "split": "dev",
+      "kind": "classify",
+      "input": {
+        "status": 200,
+        "body": "<html><body>paywall: subscribe to read</body></html>",
+        "blocked_markers": [
+          "paywall"
+        ]
+      },
+      "expected": {
+        "kind": "blocked",
+        "status": 200,
+        "title": null,
+        "marker_found": null,
+        "note": "bot-check marker in body: 'paywall'"
+      },
+      "notes": ""
+    },
+    {
+      "id": "hold-class-01",
+      "split": "holdout",
+      "kind": "classify",
+      "input": {
+        "status": 200,
+        "body": "<html><body>Checking your browser, please wait.</body></html>"
+      },
+      "expected": {
+        "kind": "blocked",
+        "status": 200,
+        "title": null,
+        "marker_found": null,
+        "note": "bot-check marker in body: 'checking your browser'"
+      },
+      "notes": ""
+    },
+    {
+      "id": "hold-class-02",
+      "split": "holdout",
+      "kind": "classify",
+      "input": {
+        "status": 200,
+        "body": "<html><body>Please enable javascript to continue.</body></html>"
+      },
+      "expected": {
+        "kind": "blocked",
+        "status": 200,
+        "title": null,
+        "marker_found": null,
+        "note": "bot-check marker in body: 'enable javascript'"
+      },
+      "notes": ""
+    },
+    {
+      "id": "hold-class-03",
+      "split": "holdout",
+      "kind": "classify",
+      "input": {
+        "status": 200,
+        "body": "<html><body>Attention required: Cloudflare.</body></html>"
+      },
+      "expected": {
+        "kind": "blocked",
+        "status": 200,
+        "title": null,
+        "marker_found": null,
+        "note": "bot-check marker in body: 'attention required'"
+      },
+      "notes": ""
+    },
+    {
+      "id": "hold-class-04",
+      "split": "holdout",
+      "kind": "classify",
+      "input": {
+        "status": 200,
+        "body": "<html><body>Unusual traffic from your network.</body></html>"
+      },
+      "expected": {
+        "kind": "blocked",
+        "status": 200,
+        "title": null,
+        "marker_found": null,
+        "note": "bot-check marker in body: 'unusual traffic'"
+      },
+      "notes": ""
+    },
+    {
+      "id": "hold-class-05",
+      "split": "holdout",
+      "kind": "classify",
+      "input": {
+        "status": 200,
+        "body": "<html><body>Access denied: you do not have permission.</body></html>"
+      },
+      "expected": {
+        "kind": "blocked",
+        "status": 200,
+        "title": null,
+        "marker_found": null,
+        "note": "bot-check marker in body: 'access denied'"
+      },
+      "notes": ""
+    },
+    {
+      "id": "hold-class-06",
+      "split": "holdout",
+      "kind": "classify",
+      "input": {
+        "status": 200,
+        "body": "<html><body>Are you a robot? Prove it.</body></html>"
+      },
+      "expected": {
+        "kind": "blocked",
+        "status": 200,
+        "title": null,
+        "marker_found": null,
+        "note": "bot-check marker in body: 'are you a robot'"
+      },
+      "notes": ""
+    },
+    {
+      "id": "hold-class-07",
+      "split": "holdout",
+      "kind": "classify",
+      "input": {
+        "status": 200,
+        "body": "<html><body>Robot check in progress.</body></html>"
+      },
+      "expected": {
+        "kind": "blocked",
+        "status": 200,
+        "title": null,
+        "marker_found": null,
+        "note": "bot-check marker in body: 'robot check'"
+      },
+      "notes": ""
+    },
+    {
+      "id": "hold-class-08",
+      "split": "holdout",
+      "kind": "classify",
+      "input": {
+        "status": 200,
+        "body": "<html><body>Complete the captcha below.</body></html>",
+        "blocked_markers": [
+          "paywall"
+        ]
+      },
+      "expected": {
+        "kind": "ok",
+        "status": 200,
+        "title": null,
+        "marker_found": null,
+        "note": "served by fetch"
+      },
+      "notes": ""
+    },
+    {
+      "id": "hold-class-09",
+      "split": "holdout",
+      "kind": "classify",
+      "input": {
+        "status": 201,
+        "body": "<html><body>created</body></html>"
+      },
+      "expected": {
+        "kind": "http_error",
+        "status": 201,
+        "title": null,
+        "marker_found": null,
+        "note": "HTTP 201"
+      },
+      "notes": ""
+    },
+    {
+      "id": "hold-class-10",
+      "split": "holdout",
+      "kind": "classify",
+      "input": {
+        "status": 200,
+        "body": "<title>  Padded  </title><body>x</body>"
+      },
+      "expected": {
+        "kind": "ok",
+        "status": 200,
+        "title": "Padded",
+        "marker_found": null,
+        "note": "served by fetch"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-pol-ok",
+      "split": "dev",
+      "kind": "policy",
+      "input": {
+        "policy": {},
+        "kind": "ok"
+      },
+      "expected": {
+        "fallback_reason": null
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-pol-not_found",
+      "split": "dev",
+      "kind": "policy",
+      "input": {
+        "policy": {},
+        "kind": "not_found"
+      },
+      "expected": {
+        "fallback_reason": "not_found"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-pol-blocked",
+      "split": "dev",
+      "kind": "policy",
+      "input": {
+        "policy": {},
+        "kind": "blocked"
+      },
+      "expected": {
+        "fallback_reason": "blocked"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-pol-timeout",
+      "split": "dev",
+      "kind": "policy",
+      "input": {
+        "policy": {},
+        "kind": "timeout"
+      },
+      "expected": {
+        "fallback_reason": "timeout"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-pol-marker_missing",
+      "split": "dev",
+      "kind": "policy",
+      "input": {
+        "policy": {},
+        "kind": "marker_missing"
+      },
+      "expected": {
+        "fallback_reason": "marker_missing"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-pol-empty_body",
+      "split": "dev",
+      "kind": "policy",
+      "input": {
+        "policy": {},
+        "kind": "empty_body"
+      },
+      "expected": {
+        "fallback_reason": "empty_body"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-pol-connection_error",
+      "split": "dev",
+      "kind": "policy",
+      "input": {
+        "policy": {},
+        "kind": "connection_error"
+      },
+      "expected": {
+        "fallback_reason": null
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-pol-http_error",
+      "split": "dev",
+      "kind": "policy",
+      "input": {
+        "policy": {},
+        "kind": "http_error"
+      },
+      "expected": {
+        "fallback_reason": null
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-pol-09",
+      "split": "dev",
+      "kind": "policy",
+      "input": {
+        "policy": {
+          "max_browser_attempts": 0
+        },
+        "kind": "validate"
+      },
+      "expected": {
+        "error": "ValueError",
+        "message": "max_browser_attempts must be >= 1"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-pol-10",
+      "split": "dev",
+      "kind": "policy",
+      "input": {
+        "policy": {
+          "fallback_triggers": [
+            "banana"
+          ]
+        },
+        "kind": "validate"
+      },
+      "expected": {
+        "error": "ValueError",
+        "message": "unknown fallback trigger(s): ['banana']"
+      },
+      "notes": ""
+    },
+    {
+      "id": "hold-pol-01",
+      "split": "holdout",
+      "kind": "policy",
+      "input": {
+        "policy": {
+          "fallback_triggers": [
+            "connection_error"
+          ]
+        },
+        "kinds": {
+          "connection_error": "connection_error",
+          "not_found": null
+        }
+      },
+      "expected": {
+        "reasons": {
+          "connection_error": "connection_error",
+          "not_found": null
+        }
+      },
+      "notes": ""
+    },
+    {
+      "id": "hold-pol-02",
+      "split": "holdout",
+      "kind": "policy",
+      "input": {
+        "policy": {
+          "fallback_triggers": []
+        },
+        "kinds": {
+          "not_found": null,
+          "blocked": null,
+          "timeout": null
+        }
+      },
+      "expected": {
+        "reasons": {
+          "not_found": null,
+          "blocked": null,
+          "timeout": null
+        }
+      },
+      "notes": ""
+    },
+    {
+      "id": "hold-pol-03",
+      "split": "holdout",
+      "kind": "policy",
+      "input": {
+        "policy": {
+          "fetch_timeout_s": 0
+        },
+        "kind": "validate"
+      },
+      "expected": {
+        "error": "ValueError",
+        "message": "timeouts must be positive"
+      },
+      "notes": ""
+    },
+    {
+      "id": "hold-pol-04",
+      "split": "holdout",
+      "kind": "policy",
+      "input": {
+        "policy": {},
+        "op": "dict"
+      },
+      "expected": {
+        "to_dict": {
+          "fallback_triggers": [
+            "blocked",
+            "empty_body",
+            "marker_missing",
+            "not_found",
+            "timeout"
+          ],
+          "max_browser_attempts": 2,
+          "fetch_timeout_s": 10.0,
+          "browser_timeout_s": 30.0,
+          "expected_marker": null,
+          "blocked_markers": [
+            "verify you are human",
+            "are you a robot",
+            "captcha",
+            "access denied",
+            "robot check",
+            "please verify",
+            "unusual traffic",
+            "checking your browser",
+            "attention required",
+            "enable javascript"
+          ]
+        }
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-route-01",
+      "split": "dev",
+      "kind": "router",
+      "input": {
+        "path": "/ok",
+        "policy": {
+          "expected_marker": "PRICE: \u00a342.00"
+        },
+        "fake": {
+          "/ok": {
+            "kind": "text",
+            "value": "Widget\nPRICE: \u00a342.00 \u2014 in stock. Free delivery."
+          }
+        }
+      },
+      "expected": {
+        "ok": true,
+        "leg": "fetch",
+        "status": 200,
+        "marker_found": true,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "leg": "fetch",
+            "kind": "ok",
+            "status": 200
+          }
+        ],
+        "content_contains": "PRICE: \u00a342.00",
+        "browser_launched": false
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-route-02",
+      "split": "dev",
+      "kind": "router",
+      "input": {
+        "path": "/ok",
+        "policy": {},
+        "fake": {
+          "/ok": {
+            "kind": "text",
+            "value": "Widget\nPRICE: \u00a342.00 \u2014 in stock. Free delivery."
+          }
+        }
+      },
+      "expected": {
+        "ok": true,
+        "leg": "fetch",
+        "status": 200,
+        "marker_found": null,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "leg": "fetch",
+            "kind": "ok",
+            "status": 200
+          }
+        ],
+        "browser_launched": false
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-route-03",
+      "split": "dev",
+      "kind": "router",
+      "input": {
+        "path": "/challenge",
+        "policy": {
+          "expected_marker": "PRICE: \u00a342.00"
+        },
+        "fake": {
+          "/challenge": {
+            "kind": "text",
+            "value": "Widget\nPRICE: \u00a342.00 \u2014 in stock. Free delivery."
+          }
+        }
+      },
+      "expected": {
+        "ok": true,
+        "leg": "browser",
+        "status": 200,
+        "marker_found": true,
+        "fallback_reason": "blocked",
+        "attempts": [
+          {
+            "leg": "fetch",
+            "kind": "blocked",
+            "status": 200
+          },
+          {
+            "leg": "browser",
+            "kind": "ok",
+            "status": 200
+          }
+        ],
+        "content_contains": "PRICE: \u00a342.00",
+        "browser_launched": true
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-route-04",
+      "split": "dev",
+      "kind": "router",
+      "input": {
+        "path": "/slow",
+        "policy": {
+          "expected_marker": "PRICE: \u00a342.00",
+          "fetch_timeout_s": 1.0
+        },
+        "fake": {
+          "/slow": {
+            "kind": "text",
+            "value": "Widget\nPRICE: \u00a342.00 \u2014 in stock. Free delivery."
+          }
+        }
+      },
+      "expected": {
+        "ok": true,
+        "leg": "browser",
+        "status": 200,
+        "marker_found": true,
+        "fallback_reason": "timeout",
+        "attempts": [
+          {
+            "leg": "fetch",
+            "kind": "timeout",
+            "status": null
+          },
+          {
+            "leg": "browser",
+            "kind": "ok",
+            "status": 200
+          }
+        ],
+        "browser_launched": true
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-route-05",
+      "split": "dev",
+      "kind": "router",
+      "input": {
+        "path": "/gone",
+        "policy": {
+          "expected_marker": "PRICE: \u00a342.00"
+        },
+        "fake": {
+          "/gone": {
+            "kind": "missing"
+          }
+        }
+      },
+      "expected": {
+        "ok": false,
+        "leg": "browser",
+        "status": null,
+        "marker_found": null,
+        "fallback_reason": "not_found",
+        "attempts": [
+          {
+            "leg": "fetch",
+            "kind": "not_found",
+            "status": 404
+          },
+          {
+            "leg": "browser",
+            "kind": "not_found",
+            "status": 404
+          },
+          {
+            "leg": "browser",
+            "kind": "not_found",
+            "status": 404
+          }
+        ],
+        "content_contains": "",
+        "browser_launched": true
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-route-06",
+      "split": "dev",
+      "kind": "router",
+      "input": {
+        "path": "/blocked",
+        "policy": {
+          "expected_marker": "PRICE: \u00a342.00"
+        },
+        "fake": {
+          "/blocked": {
+            "kind": "blocked"
+          }
+        }
+      },
+      "expected": {
+        "ok": false,
+        "leg": "browser",
+        "status": null,
+        "marker_found": null,
+        "fallback_reason": "blocked",
+        "attempts": [
+          {
+            "leg": "fetch",
+            "kind": "blocked",
+            "status": 403
+          },
+          {
+            "leg": "browser",
+            "kind": "blocked",
+            "status": 200
+          },
+          {
+            "leg": "browser",
+            "kind": "blocked",
+            "status": 200
+          }
+        ],
+        "browser_launched": true
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-route-07",
+      "split": "dev",
+      "kind": "router",
+      "input": {
+        "path": "/empty",
+        "policy": {
+          "expected_marker": "PRICE: \u00a342.00"
+        },
+        "fake": {
+          "/empty": {
+            "kind": "empty"
+          }
+        }
+      },
+      "expected": {
+        "ok": false,
+        "leg": "browser",
+        "status": null,
+        "marker_found": null,
+        "fallback_reason": "empty_body",
+        "attempts": [
+          {
+            "leg": "fetch",
+            "kind": "empty_body",
+            "status": 200
+          },
+          {
+            "leg": "browser",
+            "kind": "empty_body",
+            "status": 200
+          },
+          {
+            "leg": "browser",
+            "kind": "empty_body",
+            "status": 200
+          }
+        ],
+        "browser_launched": true
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-route-08",
+      "split": "dev",
+      "kind": "router",
+      "input": {
+        "path": null,
+        "closed_port": true,
+        "policy": {
+          "expected_marker": "PRICE: \u00a342.00"
+        },
+        "fake": {}
+      },
+      "expected": {
+        "ok": false,
+        "leg": "fetch",
+        "status": null,
+        "marker_found": null,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "leg": "fetch",
+            "kind": "connection_error",
+            "status": null
+          }
+        ],
+        "browser_launched": false
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-route-09",
+      "split": "dev",
+      "kind": "router",
+      "input": {
+        "path": "/teapot",
+        "policy": {
+          "expected_marker": "PRICE: \u00a342.00"
+        },
+        "fake": {}
+      },
+      "expected": {
+        "ok": false,
+        "leg": "fetch",
+        "status": 418,
+        "marker_found": false,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "leg": "fetch",
+            "kind": "http_error",
+            "status": 418
+          }
+        ],
+        "browser_launched": false
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-route-10",
+      "split": "dev",
+      "kind": "router",
+      "input": {
+        "path": "/challenge",
+        "policy": {
+          "expected_marker": "PRICE: \u00a342.00"
+        },
+        "fake": {
+          "/challenge": [
+            {
+              "kind": "error"
+            },
+            {
+              "kind": "text",
+              "value": "Widget\nPRICE: \u00a342.00 \u2014 in stock. Free delivery."
+            }
+          ]
+        }
+      },
+      "expected": {
+        "ok": true,
+        "leg": "browser",
+        "status": 200,
+        "marker_found": true,
+        "fallback_reason": "blocked",
+        "attempts": [
+          {
+            "leg": "fetch",
+            "kind": "blocked",
+            "status": 200
+          },
+          {
+            "leg": "browser",
+            "kind": "browser_error",
+            "status": null
+          },
+          {
+            "leg": "browser",
+            "kind": "ok",
+            "status": 200
+          }
+        ],
+        "browser_launched": true
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-route-11",
+      "split": "dev",
+      "kind": "router",
+      "input": {
+        "path": "/challenge",
+        "policy": {
+          "expected_marker": "PRICE: \u00a342.00"
+        },
+        "fake": {
+          "/challenge": [
+            {
+              "kind": "error"
+            },
+            {
+              "kind": "error"
+            },
+            {
+              "kind": "error"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "ok": false,
+        "leg": "browser",
+        "status": null,
+        "marker_found": null,
+        "fallback_reason": "blocked",
+        "attempts": [
+          {
+            "leg": "fetch",
+            "kind": "blocked",
+            "status": 200
+          },
+          {
+            "leg": "browser",
+            "kind": "browser_error",
+            "status": null
+          },
+          {
+            "leg": "browser",
+            "kind": "browser_error",
+            "status": null
+          }
+        ],
+        "browser_launched": true
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-route-12",
+      "split": "dev",
+      "kind": "router",
+      "input": {
+        "path": "/challenge",
+        "policy": {
+          "expected_marker": "PRICE: \u00a342.00"
+        },
+        "factory": "explode",
+        "fake": {}
+      },
+      "expected": {
+        "ok": false,
+        "leg": "browser",
+        "status": null,
+        "marker_found": null,
+        "fallback_reason": "blocked",
+        "attempts": [
+          {
+            "leg": "fetch",
+            "kind": "blocked",
+            "status": 200
+          },
+          {
+            "leg": "browser",
+            "kind": "browser_error",
+            "status": null
+          }
+        ],
+        "browser_launched": false,
+        "browser_ms": 0.0
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-route-13",
+      "split": "dev",
+      "kind": "router",
+      "input": {
+        "path": "/gone",
+        "policy": {
+          "expected_marker": "PRICE: \u00a342.00",
+          "max_browser_attempts": 1
+        },
+        "fake": {
+          "/gone": {
+            "kind": "missing"
+          }
+        }
+      },
+      "expected": {
+        "ok": false,
+        "leg": "browser",
+        "status": null,
+        "marker_found": null,
+        "fallback_reason": "not_found",
+        "attempts": [
+          {
+            "leg": "fetch",
+            "kind": "not_found",
+            "status": 404
+          },
+          {
+            "leg": "browser",
+            "kind": "not_found",
+            "status": 404
+          }
+        ],
+        "browser_launched": true
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-route-14",
+      "split": "dev",
+      "kind": "router",
+      "input": {
+        "path": "/",
+        "policy": {
+          "expected_marker": "PRICE: \u00a342.00"
+        },
+        "fake": {
+          "/": {
+            "kind": "text",
+            "value": "Widget, no price"
+          }
+        }
+      },
+      "expected": {
+        "ok": false,
+        "leg": "browser",
+        "status": null,
+        "marker_found": null,
+        "fallback_reason": "marker_missing",
+        "attempts": [
+          {
+            "leg": "fetch",
+            "kind": "marker_missing",
+            "status": 200
+          },
+          {
+            "leg": "browser",
+            "kind": "marker_missing",
+            "status": 200
+          },
+          {
+            "leg": "browser",
+            "kind": "marker_missing",
+            "status": 200
+          }
+        ],
+        "browser_launched": true
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-route-15",
+      "split": "dev",
+      "kind": "router",
+      "input": {
+        "path": null,
+        "closed_port": true,
+        "policy": {
+          "expected_marker": "PRICE: \u00a342.00",
+          "fallback_triggers": [
+            "connection_error"
+          ]
+        },
+        "fake": {
+          "/": {
+            "kind": "text",
+            "value": "Widget\nPRICE: \u00a342.00 \u2014 in stock. Free delivery."
+          }
+        }
+      },
+      "expected": {
+        "ok": true,
+        "leg": "browser",
+        "status": 200,
+        "marker_found": true,
+        "fallback_reason": "connection_error",
+        "attempts": [
+          {
+            "leg": "fetch",
+            "kind": "connection_error",
+            "status": null
+          },
+          {
+            "leg": "browser",
+            "kind": "ok",
+            "status": 200
+          }
+        ],
+        "browser_launched": true
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-route-16",
+      "split": "dev",
+      "kind": "router",
+      "input": {
+        "path": "/ok",
+        "policy": {
+          "expected_marker": "PRICE: \u00a342.00"
+        },
+        "fake": {
+          "/ok": {
+            "kind": "text",
+            "value": "Widget\nPRICE: \u00a342.00 \u2014 in stock. Free delivery."
+          }
+        },
+        "run_id": "eval-state-01"
+      },
+      "expected": {
+        "ok": true,
+        "leg": "fetch",
+        "status": 200,
+        "marker_found": true,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "leg": "fetch",
+            "kind": "ok",
+            "status": 200
+          }
+        ],
+        "browser_launched": false,
+        "state_events": [
+          "run_started",
+          "attempt",
+          "run_finished"
+        ],
+        "state_leg": "fetch"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-route-17",
+      "split": "dev",
+      "kind": "router",
+      "input": {
+        "path": "/challenge",
+        "policy": {
+          "expected_marker": "PRICE: \u00a342.00"
+        },
+        "fake": {
+          "/challenge": {
+            "kind": "text",
+            "value": "Widget\nPRICE: \u00a342.00 \u2014 in stock. Free delivery."
+          }
+        },
+        "run_id": "eval-shape-01"
+      },
+      "expected": {
+        "ok": true,
+        "leg": "browser",
+        "status": 200,
+        "marker_found": true,
+        "fallback_reason": "blocked",
+        "attempts": [
+          {
+            "leg": "fetch",
+            "kind": "blocked",
+            "status": 200
+          },
+          {
+            "leg": "browser",
+            "kind": "ok",
+            "status": 200
+          }
+        ],
+        "browser_launched": true,
+        "shape_keys": true
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-route-18",
+      "split": "dev",
+      "kind": "router",
+      "input": {
+        "path": "/challenge",
+        "policy": {
+          "expected_marker": "PRICE: \u00a342.00"
+        },
+        "fake": {
+          "/challenge": {
+            "kind": "text",
+            "value": "Widget, no price"
+          }
+        }
+      },
+      "expected": {
+        "ok": false,
+        "leg": "browser",
+        "status": null,
+        "marker_found": null,
+        "fallback_reason": "blocked",
+        "attempts": [
+          {
+            "leg": "fetch",
+            "kind": "blocked",
+            "status": 200
+          },
+          {
+            "leg": "browser",
+            "kind": "marker_missing",
+            "status": 200
+          },
+          {
+            "leg": "browser",
+            "kind": "marker_missing",
+            "status": 200
+          }
+        ],
+        "browser_launched": true
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-route-19",
+      "split": "dev",
+      "kind": "router",
+      "input": {
+        "path": "/blocked",
+        "policy": {
+          "expected_marker": "PRICE: \u00a342.00"
+        },
+        "fake": {
+          "/blocked": {
+            "kind": "text",
+            "value": "Widget\nPRICE: \u00a342.00 \u2014 in stock. Free delivery."
+          }
+        }
+      },
+      "expected": {
+        "ok": true,
+        "leg": "browser",
+        "status": 200,
+        "marker_found": true,
+        "fallback_reason": "blocked",
+        "attempts": [
+          {
+            "leg": "fetch",
+            "kind": "blocked",
+            "status": 403
+          },
+          {
+            "leg": "browser",
+            "kind": "ok",
+            "status": 200
+          }
+        ],
+        "browser_launched": true
+      },
+      "notes": ""
+    },
+    {
+      "id": "hold-route-01",
+      "split": "holdout",
+      "kind": "router",
+      "input": {
+        "path": "/ok",
+        "policy": {
+          "expected_marker": "PRICE: \u00a342.00",
+          "blocked_markers": [
+            "paywall"
+          ]
+        },
+        "fake": {
+          "/ok": {
+            "kind": "text",
+            "value": "Widget\nPRICE: \u00a342.00 \u2014 in stock. Free delivery."
+          }
+        }
+      },
+      "expected": {
+        "ok": true,
+        "leg": "fetch",
+        "status": 200,
+        "marker_found": true,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "leg": "fetch",
+            "kind": "ok",
+            "status": 200
+          }
+        ],
+        "browser_launched": false
+      },
+      "notes": ""
+    },
+    {
+      "id": "hold-route-02",
+      "split": "holdout",
+      "kind": "router",
+      "input": {
+        "path": "/slow",
+        "policy": {
+          "expected_marker": "PRICE: \u00a342.00",
+          "fetch_timeout_s": 0.5
+        },
+        "fake": {
+          "/slow": {
+            "kind": "text",
+            "value": "Widget\nPRICE: \u00a342.00 \u2014 in stock. Free delivery."
+          }
+        }
+      },
+      "expected": {
+        "ok": true,
+        "leg": "browser",
+        "status": 200,
+        "marker_found": true,
+        "fallback_reason": "timeout",
+        "attempts": [
+          {
+            "leg": "fetch",
+            "kind": "timeout",
+            "status": null
+          },
+          {
+            "leg": "browser",
+            "kind": "ok",
+            "status": 200
+          }
+        ],
+        "browser_launched": true
+      },
+      "notes": ""
+    },
+    {
+      "id": "hold-route-03",
+      "split": "holdout",
+      "kind": "router",
+      "input": {
+        "path": "/challenge",
+        "policy": {
+          "expected_marker": "PRICE: \u00a342.00"
+        },
+        "fake": {
+          "/challenge": [
+            {
+              "kind": "text",
+              "value": "Widget, no price"
+            },
+            {
+              "kind": "text",
+              "value": "Widget\nPRICE: \u00a342.00 \u2014 in stock. Free delivery."
+            }
+          ]
+        }
+      },
+      "expected": {
+        "ok": true,
+        "leg": "browser",
+        "status": 200,
+        "marker_found": true,
+        "fallback_reason": "blocked",
+        "attempts": [
+          {
+            "leg": "fetch",
+            "kind": "blocked",
+            "status": 200
+          },
+          {
+            "leg": "browser",
+            "kind": "marker_missing",
+            "status": 200
+          },
+          {
+            "leg": "browser",
+            "kind": "ok",
+            "status": 200
+          }
+        ],
+        "browser_launched": true
+      },
+      "notes": ""
+    },
+    {
+      "id": "hold-route-04",
+      "split": "holdout",
+      "kind": "router",
+      "input": {
+        "path": "/gone",
+        "policy": {
+          "expected_marker": "PRICE: \u00a342.00",
+          "max_browser_attempts": 3
+        },
+        "fake": {
+          "/gone": {
+            "kind": "missing"
+          }
+        }
+      },
+      "expected": {
+        "ok": false,
+        "leg": "browser",
+        "status": null,
+        "marker_found": null,
+        "fallback_reason": "not_found",
+        "attempts": [
+          {
+            "leg": "fetch",
+            "kind": "not_found",
+            "status": 404
+          },
+          {
+            "leg": "browser",
+            "kind": "not_found",
+            "status": 404
+          },
+          {
+            "leg": "browser",
+            "kind": "not_found",
+            "status": 404
+          },
+          {
+            "leg": "browser",
+            "kind": "not_found",
+            "status": 404
+          }
+        ],
+        "browser_launched": true
+      },
+      "notes": ""
+    },
+    {
+      "id": "hold-route-05",
+      "split": "holdout",
+      "kind": "router",
+      "input": {
+        "path": "/gone",
+        "policy": {
+          "expected_marker": "PRICE: \u00a342.00",
+          "fallback_triggers": []
+        },
+        "fake": {
+          "/gone": {
+            "kind": "missing"
+          }
+        }
+      },
+      "expected": {
+        "ok": false,
+        "leg": "fetch",
+        "status": 404,
+        "marker_found": false,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "leg": "fetch",
+            "kind": "not_found",
+            "status": 404
+          }
+        ],
+        "browser_launched": false
+      },
+      "notes": ""
+    },
+    {
+      "id": "hold-route-06",
+      "split": "holdout",
+      "kind": "router",
+      "input": {
+        "path": "/blocked",
+        "policy": {
+          "expected_marker": "PRICE: \u00a342.00"
+        },
+        "fake": {
+          "/blocked": {
+            "kind": "missing"
+          }
+        }
+      },
+      "expected": {
+        "ok": false,
+        "leg": "browser",
+        "status": null,
+        "marker_found": null,
+        "fallback_reason": "blocked",
+        "attempts": [
+          {
+            "leg": "fetch",
+            "kind": "blocked",
+            "status": 403
+          },
+          {
+            "leg": "browser",
+            "kind": "not_found",
+            "status": 404
+          },
+          {
+            "leg": "browser",
+            "kind": "not_found",
+            "status": 404
+          }
+        ],
+        "browser_launched": true
+      },
+      "notes": ""
+    },
+    {
+      "id": "hold-route-07",
+      "split": "holdout",
+      "kind": "router",
+      "input": {
+        "path": "/ok",
+        "policy": {
+          "expected_marker": "PRICE: \u00a342.00"
+        },
+        "fake": {
+          "/ok": {
+            "kind": "text",
+            "value": "Widget\nPRICE: \u00a342.00 \u2014 in stock. Free delivery."
+          }
+        },
+        "run_id": "eval-content-01"
+      },
+      "expected": {
+        "ok": true,
+        "leg": "fetch",
+        "status": 200,
+        "marker_found": true,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "leg": "fetch",
+            "kind": "ok",
+            "status": 200
+          }
+        ],
+        "browser_launched": false,
+        "content_contains": "PRICE: \u00a342.00",
+        "title_is": "Test Shop \u2014 Widget"
+      },
+      "notes": ""
+    },
+    {
+      "id": "hold-route-08",
+      "split": "holdout",
+      "kind": "router",
+      "input": {
+        "path": "/ok",
+        "policy": {
+          "expected_marker": "PRICE: \u00a342.00"
+        },
+        "fake": {
+          "/ok": {
+            "kind": "text",
+            "value": "Widget\nPRICE: \u00a342.00 \u2014 in stock. Free delivery."
+          }
+        },
+        "two_runs": true
+      },
+      "expected": {
+        "ok": true,
+        "leg": "fetch",
+        "status": 200,
+        "marker_found": true,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "leg": "fetch",
+            "kind": "ok",
+            "status": 200
+          }
+        ],
+        "browser_launched": false,
+        "state_events": [
+          "run_started",
+          "attempt",
+          "run_finished"
+        ]
+      },
+      "notes": ""
+    },
+    {
+      "id": "hold-route-09",
+      "split": "holdout",
+      "kind": "router",
+      "input": {
+        "path": "/challenge",
+        "policy": {
+          "expected_marker": "PRICE: \u00a342.00"
+        },
+        "fake": {
+          "/challenge": {
+            "kind": "text",
+            "value": "Widget\nPRICE: \u00a342.00 \u2014 in stock. Free delivery."
+          }
+        },
+        "run_id": "eval-closed-01"
+      },
+      "expected": {
+        "ok": true,
+        "leg": "browser",
+        "status": 200,
+        "marker_found": true,
+        "fallback_reason": "blocked",
+        "attempts": [
+          {
+            "leg": "fetch",
+            "kind": "blocked",
+            "status": 200
+          },
+          {
+            "leg": "browser",
+            "kind": "ok",
+            "status": 200
+          }
+        ],
+        "browser_launched": true,
+        "browser_closed": true
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-res-01",
+      "split": "dev",
+      "kind": "result",
+      "input": {
+        "summary": {
+          "url": "http://x/",
+          "ok": true,
+          "leg": "fetch",
+          "status": 200,
+          "title": "T",
+          "content": "c",
+          "marker_found": true,
+          "fallback_reason": null,
+          "attempts": [
+            {
+              "leg": "fetch",
+              "kind": "ok",
+              "status": 200,
+              "elapsed_ms": 12.0,
+              "detail": "served"
+            }
+          ],
+          "fetch_ms": 12.0,
+          "browser_ms": 0.0,
+          "total_ms": 12.0
+        }
+      },
+      "expected": {
+        "summary": "OK  http://x/ [leg=fetch status=200 attempts=1 12ms]"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-res-02",
+      "split": "dev",
+      "kind": "result",
+      "input": {
+        "summary": {
+          "url": "http://x/gone",
+          "ok": false,
+          "leg": "browser",
+          "status": null,
+          "title": null,
+          "content": "",
+          "marker_found": null,
+          "fallback_reason": "not_found",
+          "attempts": [
+            {
+              "leg": "fetch",
+              "kind": "not_found",
+              "status": 404,
+              "elapsed_ms": 5.0,
+              "detail": "HTTP 404"
+            },
+            {
+              "leg": "browser",
+              "kind": "not_found",
+              "status": 404,
+              "elapsed_ms": 5.0,
+              "detail": "a"
+            },
+            {
+              "leg": "browser",
+              "kind": "not_found",
+              "status": 404,
+              "elapsed_ms": 5.0,
+              "detail": "b"
+            }
+          ],
+          "fetch_ms": 5.0,
+          "browser_ms": 10.0,
+          "total_ms": 45.0
+        }
+      },
+      "expected": {
+        "summary": "FAIL http://x/gone [leg=browser status=? fallback=not_found attempts=3 45ms]"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-res-03",
+      "split": "dev",
+      "kind": "result",
+      "input": {
+        "summary": {
+          "url": "http://x/",
+          "ok": true,
+          "leg": "browser",
+          "status": 200,
+          "title": "T",
+          "content": "c",
+          "marker_found": true,
+          "fallback_reason": "blocked",
+          "attempts": [
+            {
+              "leg": "fetch",
+              "kind": "blocked",
+              "status": 200,
+              "elapsed_ms": 4.0,
+              "detail": "wall"
+            },
+            {
+              "leg": "browser",
+              "kind": "ok",
+              "status": 200,
+              "elapsed_ms": 6.0,
+              "detail": "read"
+            }
+          ],
+          "fetch_ms": 4.0,
+          "browser_ms": 6.0,
+          "total_ms": 30.0
+        }
+      },
+      "expected": {
+        "summary": "OK  http://x/ [leg=browser status=200 fallback=blocked attempts=2 30ms]"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-res-04",
+      "split": "dev",
+      "kind": "result",
+      "input": {
+        "fell_back": {
+          "fallback_reason": "blocked"
+        }
+      },
+      "expected": {
+        "fell_back": true
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-res-05",
+      "split": "dev",
+      "kind": "result",
+      "input": {
+        "attempt_dict": {
+          "leg": "fetch",
+          "kind": "ok",
+          "status": 200,
+          "elapsed_ms": 12.34,
+          "detail": "x"
+        }
+      },
+      "expected": {
+        "attempt_dict": {
+          "leg": "fetch",
+          "kind": "ok",
+          "status": 200,
+          "elapsed_ms": 12.3,
+          "detail": "x"
+        }
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-res-06",
+      "split": "dev",
+      "kind": "result",
+      "input": {
+        "to_dict_no_content": {
+          "url": "http://x/",
+          "ok": true,
+          "leg": "fetch",
+          "status": 200,
+          "title": "T",
+          "content": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "marker_found": true,
+          "fallback_reason": null,
+          "attempts": [],
+          "fetch_ms": 1.0,
+          "browser_ms": 0.0,
+          "total_ms": 1.0
+        }
+      },
+      "expected": {
+        "content_excerpt_len": 2000,
+        "content_chars": 3000,
+        "has_content_key": false
+      },
+      "notes": ""
+    },
+    {
+      "id": "hold-res-01",
+      "split": "holdout",
+      "kind": "result",
+      "input": {
+        "to_dict_content": {
+          "url": "http://x/",
+          "ok": true,
+          "leg": "fetch",
+          "status": 200,
+          "title": "T",
+          "content": "hello",
+          "marker_found": true,
+          "fallback_reason": null,
+          "attempts": [],
+          "fetch_ms": 1.0,
+          "browser_ms": 0.0,
+          "total_ms": 1.0
+        }
+      },
+      "expected": {
+        "content": "hello",
+        "has_excerpt_key": false
+      },
+      "notes": ""
+    },
+    {
+      "id": "hold-res-02",
+      "split": "holdout",
+      "kind": "result",
+      "input": {
+        "summary": {
+          "url": "http://x/",
+          "ok": false,
+          "leg": "fetch",
+          "status": null,
+          "title": null,
+          "content": "",
+          "marker_found": null,
+          "fallback_reason": null,
+          "attempts": [
+            {
+              "leg": "fetch",
+              "kind": "connection_error",
+              "status": null,
+              "elapsed_ms": 2.0,
+              "detail": "refused"
+            }
+          ],
+          "fetch_ms": 2.0,
+          "browser_ms": 0.0,
+          "total_ms": 2.0
+        }
+      },
+      "expected": {
+        "summary": "FAIL http://x/ [leg=fetch status=? attempts=1 2ms]"
+      },
+      "notes": ""
+    },
+    {
+      "id": "hold-res-03",
+      "split": "holdout",
+      "kind": "result",
+      "input": {
+        "attempt_dict": {
+          "leg": "browser",
+          "kind": "browser_error",
+          "status": null,
+          "elapsed_ms": 0.0,
+          "detail": ""
+        }
+      },
+      "expected": {
+        "attempt_dict": {
+          "leg": "browser",
+          "kind": "browser_error",
+          "status": null,
+          "elapsed_ms": 0.0,
+          "detail": ""
+        }
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-state-01",
+      "split": "dev",
+      "kind": "state",
+      "input": {
+        "op": "event",
+        "event": "attempt",
+        "fields": {
+          "leg": "fetch",
+          "kind": "ok"
+        }
+      },
+      "expected": {
+        "ledger_events": [
+          "attempt"
+        ],
+        "first_line_sorted_keys": true
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-state-02",
+      "split": "dev",
+      "kind": "state",
+      "input": {
+        "op": "finish"
+      },
+      "expected": {
+        "state_keys": [
+          "events",
+          "finished_at",
+          "policy",
+          "result",
+          "run_id",
+          "url"
+        ],
+        "events": 2
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-state-03",
+      "split": "dev",
+      "kind": "state",
+      "input": {
+        "op": "read_back"
+      },
+      "expected": {
+        "read_matches_written": true
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-state-04",
+      "split": "dev",
+      "kind": "state",
+      "input": {
+        "op": "finish_excerpt"
+      },
+      "expected": {
+        "content_excerpt_present": true,
+        "content_chars": 5
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-state-05",
+      "split": "dev",
+      "kind": "state",
+      "input": {
+        "op": "ledger_jsonl"
+      },
+      "expected": {
+        "lines_are_json_objects": true,
+        "line_count": 3
+      },
+      "notes": ""
+    },
+    {
+      "id": "hold-state-01",
+      "split": "holdout",
+      "kind": "state",
+      "input": {
+        "op": "finish",
+        "leg": "browser"
+      },
+      "expected": {
+        "events": 2,
+        "result_leg": "browser"
+      },
+      "notes": ""
+    },
+    {
+      "id": "hold-state-02",
+      "split": "holdout",
+      "kind": "state",
+      "input": {
+        "op": "no_temp_files"
+      },
+      "expected": {
+        "temp_files_left": []
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-brow-01",
+      "split": "dev",
+      "kind": "browser",
+      "input": {
+        "op": "fake_list"
+      },
+      "expected": {
+        "first_raises": "BrowserError",
+        "second_text": "text",
+        "calls": 2,
+        "closed": true
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-brow-02",
+      "split": "dev",
+      "kind": "browser",
+      "input": {
+        "op": "missing_bridge",
+        "bridge_js": "/nonexistent-bridge.js"
+      },
+      "expected": {
+        "error": "BrowserError",
+        "message": "CDP bridge not found: /nonexistent-bridge.js"
+      },
+      "notes": ""
+    },
+    {
+      "id": "hold-brow-01",
+      "split": "holdout",
+      "kind": "browser",
+      "input": {
+        "op": "extract_js"
+      },
+      "expected": {
+        "has_response_status": true,
+        "has_inner_text": true
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-cli-01",
+      "split": "dev",
+      "kind": "cli",
+      "input": {
+        "cli": {
+          "path": "/ok",
+          "args": [
+            "fetch",
+            "$URL",
+            "--marker",
+            "PRICE: \u00a342.00"
+          ]
+        }
+      },
+      "expected": {
+        "exit_code": 0,
+        "output_contains": "OK"
+      },
+      "notes": ""
+    },
+    {
+      "id": "dev-cli-02",
+      "split": "dev",
+      "kind": "cli",
+      "input": {
+        "cli": {
+          "closed_port": true,
+          "args": [
+            "fetch",
+            "$URL"
+          ]
+        }
+      },
+      "expected": {
+        "exit_code": 1,
+        "output_contains": "FAIL"
+      },
+      "notes": ""
+    },
+    {
+      "id": "hold-cli-01",
+      "split": "holdout",
+      "kind": "cli",
+      "input": {
+        "cli": {
+          "args": []
+        }
+      },
+      "expected": {
+        "exit_code": 2,
+        "output_contains": "usage"
+      },
+      "notes": ""
+    }
+  ]
+}
